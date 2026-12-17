@@ -1,0 +1,7 @@
+{
+  "name": "dis-3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild kaynak/app.js --bundle --minify --format=iife --outfile=app.js", "model": "node kaynak/paketle.mjs" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.187.0" }
+}

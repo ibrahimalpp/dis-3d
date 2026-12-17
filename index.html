@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D diş modeli görüntüleyici</title>
+<meta name="description" content="Tarayıcıda STL diş modeli aç, döndür, iki nokta arasını ölç ve kesit al. Örnek çalışma.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4c-4 0-6 3-5 8 1 4 2 5 3 10 1 4 1 6 3 6s2-9 6-9 4 9 6 9 2-2 3-6c1-5 2-6 3-10 1-5-1-8-5-8-3 0-4 2-7 2S12 4 9 4z' fill='%230b5560'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <div class="baslik"><h1 id="ad">Örnek alt çene</h1><p id="olculer">Model yükleniyor…</p></div>
+  <div class="dosya">
+    <button id="ornege" type="button" hidden>Örneğe dön</button>
+    <label class="ana"><input id="dosya" type="file" accept=".stl">STL dosyası aç</label>
+  </div>
+</header>
+<main>
+  <canvas id="tuval" aria-label="3D diş modeli. Sürükleyerek döndür."></canvas>
+  <output id="etiket" hidden></output>
+  <p id="hata" role="alert" hidden></p>
+  <p id="bilgi" role="status"></p>
+  <div class="birak-yazi">STL dosyasını bırak</div>
+</main>
+<section class="araclar" aria-label="Araçlar">
+  <div class="grup" role="group" aria-label="Fare ne yapsın">
+    <button type="button" data-kip="dondur" aria-pressed="true">İncele</button>
+    <button type="button" data-kip="olc" aria-pressed="false">Ölç</button>
+    <button type="button" id="olcu-sil" hidden>Ölçümü sil</button>
+  </div>
+  <div class="grup" role="group" aria-label="Bakış yönü">
+    <button type="button" data-yon="on">Ön</button>
+    <button type="button" data-yon="ust">Üst</button>
+    <button type="button" data-yon="sag">Sağ</button>
+    <button type="button" data-yon="sol">Sol</button>
+  </div>
+  <div class="grup">
+    <label class="kutu"><input type="checkbox" id="dis-eti" checked>Diş eti</label>
+    <label class="kutu"><input type="checkbox" id="kesit-ac">Kesit</label>
+    <div id="kesit-ayar" hidden>
+      <select id="eksen" aria-label="Kesit yönü"><option value="x">Yandan</option><option value="y">Önden</option><option value="z">Üstten</option></select>
+      <input type="range" id="kesit" min="1" max="99" value="50" aria-label="Kesitin yeri">
+    </div>
+  </div>
+  <div class="grup son"><button type="button" id="resim">Resmini indir</button></div>
+</section>
+<footer>Dosyan bilgisayarından çıkmaz, sadece bu sayfada açılır. Örnek çalışmadır, tedavi kararı için kullanılmaz. <a href="https://github.com/ibrahimalpp">İbrahim Alp Dikmen</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
